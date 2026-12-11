@@ -1,0 +1,199 @@
+{
+  "name": "clipverse",
+  "displayName": "ClipVerse – Universal Copy & Capture",
+  "description": "If you can see it, you can copy it. Universal content extraction, capture, conversion, and clipboard management for VS Code.",
+  "version": "0.1.0",
+  "publisher": "clipverse",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/clipverse-vscode/clipverse-vscode"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Productivity",
+    "Formatters"
+  ],
+  "keywords": [
+    "clipboard",
+    "capture",
+    "ocr",
+    "screenshot",
+    "table",
+    "markdown",
+    "copy"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "clipverse",
+          "title": "ClipVerse",
+          "icon": "media/clipverse-activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "clipverse": [
+        {
+          "type": "webview",
+          "id": "clipverse.sidebar",
+          "name": "ClipVerse"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "clipverse.smartCopy",
+        "title": "ClipVerse: Smart Copy"
+      },
+      {
+        "command": "clipverse.captureRegion",
+        "title": "ClipVerse: Capture Region"
+      },
+      {
+        "command": "clipverse.captureActivePanel",
+        "title": "ClipVerse: Capture Active Panel"
+      },
+      {
+        "command": "clipverse.captureWindow",
+        "title": "ClipVerse: Capture Window"
+      },
+      {
+        "command": "clipverse.captureScrollable",
+        "title": "ClipVerse: Capture Scrollable Content"
+      },
+      {
+        "command": "clipverse.copyAsMarkdown",
+        "title": "ClipVerse: Copy as Markdown"
+      },
+      {
+        "command": "clipverse.copyAsImage",
+        "title": "ClipVerse: Copy as Image"
+      },
+      {
+        "command": "clipverse.extractText",
+        "title": "ClipVerse: Extract Text"
+      },
+      {
+        "command": "clipverse.extractTable",
+        "title": "ClipVerse: Extract Table"
+      },
+      {
+        "command": "clipverse.copyOriginalAsset",
+        "title": "ClipVerse: Copy Original Asset"
+      },
+      {
+        "command": "clipverse.openHistory",
+        "title": "ClipVerse: Open Clipboard History"
+      },
+      {
+        "command": "clipverse.exportCapture",
+        "title": "ClipVerse: Export Capture"
+      },
+      {
+        "command": "clipverse.clearHistory",
+        "title": "ClipVerse: Clear History"
+      },
+      {
+        "command": "clipverse.runDiagnostics",
+        "title": "ClipVerse: Run Capability Diagnostics"
+      },
+      {
+        "command": "clipverse.openDemoWebview",
+        "title": "ClipVerse: Open Extraction Demo Fixture"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "clipverse.smartCopy",
+        "key": "ctrl+shift+alt+c",
+        "mac": "cmd+shift+alt+c"
+      },
+      {
+        "command": "clipverse.captureRegion",
+        "key": "ctrl+shift+alt+s",
+        "mac": "cmd+shift+alt+s"
+      },
+      {
+        "command": "clipverse.extractText",
+        "key": "ctrl+shift+alt+t",
+        "mac": "cmd+shift+alt+t"
+      },
+      {
+        "command": "clipverse.openHistory",
+        "key": "ctrl+shift+alt+h",
+        "mac": "cmd+shift+alt+h"
+      }
+    ],
+    "configuration": {
+      "title": "ClipVerse",
+      "properties": {
+        "clipverse.history.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable local clipboard history for ClipVerse captures."
+        },
+        "clipverse.history.maxEntries": {
+          "type": "number",
+          "default": 100,
+          "description": "Maximum number of non-favorite captures stored in history."
+        },
+        "clipverse.history.retentionDays": {
+          "type": "number",
+          "default": 30,
+          "description": "Number of days to retain non-favorite captures."
+        },
+        "clipverse.ocr.language": {
+          "type": "string",
+          "default": "eng",
+          "description": "Tesseract OCR language code (e.g., eng, deu, fra)."
+        },
+        "clipverse.security.warnOnSecrets": {
+          "type": "boolean",
+          "default": true,
+          "description": "Scan captures for potential secrets and warn before copying/saving."
+        },
+        "clipverse.capture.maxBytes": {
+          "type": "number",
+          "default": 26214400,
+          "description": "Maximum capture size in bytes (default 25 MB)."
+        },
+        "clipverse.region.defaultAction": {
+          "type": "string",
+          "enum": ["ocr", "both", "image", "ask"],
+          "default": "ocr",
+          "description": "Action after selecting a screen region: extract text/table via OCR (ocr/both), image only (image), or ask each time."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "package": "node ../../scripts/package-vsix.mjs"
+  },
+  "dependencies": {
+    "@clipverse/capture-core": "workspace:*",
+    "@clipverse/clipboard-engine": "workspace:*",
+    "@clipverse/content-model": "workspace:*",
+    "@clipverse/export-engine": "workspace:*",
+    "@clipverse/extraction-providers": "workspace:*",
+    "@clipverse/history-store": "workspace:*",
+    "@clipverse/image-engine": "workspace:*",
+    "@clipverse/ocr-engine": "workspace:*",
+    "@clipverse/platform-adapters": "workspace:*",
+    "@clipverse/security": "workspace:*",
+    "@clipverse/shared": "workspace:*",
+    "@clipverse/table-engine": "workspace:*",
+    "jszip": "^3.10.2",
+    "sharp": "^0.35.6",
+    "tesseract.js": "^7.0.0"
+  }
+}

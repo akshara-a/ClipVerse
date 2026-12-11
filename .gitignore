@@ -1,0 +1,16 @@
+node_modules/
+dist/
+out/
+*.vsix
+*.tsbuildinfo
+.vsix-stage/
+.vscode-test/
+coverage/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log
+.tessdata/
+eng.traineddata
+history.json

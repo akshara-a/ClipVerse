@@ -1,0 +1,19 @@
+{
+  "name": "@clipverse/extraction-providers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@clipverse/capture-core": "workspace:*",
+    "@clipverse/content-model": "workspace:*",
+    "@clipverse/image-engine": "workspace:*",
+    "@clipverse/ocr-engine": "workspace:*",
+    "@clipverse/shared": "workspace:*",
+    "@clipverse/table-engine": "workspace:*"
+  }
+}

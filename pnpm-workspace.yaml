@@ -1,0 +1,11 @@
+packages:
+  - "packages/*"
+  - "apps/vscode-extension"
+allowBuilds:
+  '@vscode/vsce-sign': set this to true or false
+  esbuild: set this to true or false
+  tesseract.js: set this to true or false
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - "@vscode/vsce-sign"
