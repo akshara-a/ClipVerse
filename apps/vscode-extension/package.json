@@ -2,7 +2,7 @@
   "name": "clipverse",
   "displayName": "ClipVerse – Universal Copy & Capture",
   "description": "If you can see it, you can copy it. Universal content extraction, capture, conversion, and clipboard management for VS Code.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "CosmicTechnoid",
   "author": {
     "name": "Akshara A",
