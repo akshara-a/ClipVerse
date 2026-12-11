@@ -3,11 +3,19 @@
   "displayName": "ClipVerse – Universal Copy & Capture",
   "description": "If you can see it, you can copy it. Universal content extraction, capture, conversion, and clipboard management for VS Code.",
   "version": "0.1.0",
-  "publisher": "clipverse",
+  "publisher": "CosmicTechnoid",
+  "author": {
+    "name": "Akshara A",
+    "email": "akshararajan26@outlook.in"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/clipverse-vscode/clipverse-vscode"
+    "url": "https://github.com/akshara-a/ClipVerse.git"
+  },
+  "homepage": "https://github.com/akshara-a/ClipVerse#readme",
+  "bugs": {
+    "url": "https://github.com/akshara-a/ClipVerse/issues"
   },
   "engines": {
     "vscode": "^1.90.0"
